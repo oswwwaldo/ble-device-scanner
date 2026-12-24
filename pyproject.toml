@@ -1,0 +1,21 @@
+[project]
+name = "pico-ble-scanner"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Oswaldo Fabrizio De Los Santos Ascencio", email = "ofdelossantosa@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = []
+
+[project.scripts]
+bc_ble_host = "bc_ble_host:main"
+pico_ble_scanner = "bc_ble_host:main"
+
+[tool.uv.build-backend]
+module-name = "bc_ble_host"
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"
