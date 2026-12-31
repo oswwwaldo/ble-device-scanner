@@ -7,7 +7,10 @@ authors = [
     { name = "Oswaldo Fabrizio De Los Santos Ascencio", email = "ofdelossantosa@gmail.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "bleak>=3.1.0",
+    "blexplain>=0.1.1",
+]
 
 [project.scripts]
 bc_ble_host = "bc_ble_host:main"
@@ -19,3 +22,8 @@ module-name = "bc_ble_host"
 [build-system]
 requires = ["uv_build>=0.13.6,<0.14.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "micropython-rp2-rpi-pico2-w-stubs>=1.29.0.post1",
+]
