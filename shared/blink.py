@@ -1,14 +1,12 @@
+import asyncio
+
 from machine import Pin
-from utime import sleep
 
-pin = Pin("LED", Pin.OUT)
+led: Pin = Pin("LED", Pin.OUT)
 
-print("LED starts flashing...")
-while True:
-    try:
-        pin.toggle()
-        sleep(1) 
-    except KeyboardInterrupt:
-        break
-pin.off()
-print("Finished.")
+async def blink(pause: float) -> None:
+    """Flip the LED on and off forever, waiting `pause` seconds each time."""
+    
+    while True:
+        led.toggle()
+        await asyncio.sleep(pause)
