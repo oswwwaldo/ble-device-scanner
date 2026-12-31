@@ -1,0 +1,25 @@
+{
+    // Pico code: pico-scanner, pico-beacon and shared, MicroPython
+    "folders": [
+        {
+            "path": "."
+        },
+        {
+            "name": "Board Filesystem",
+            "uri": "pico:"
+        }
+    ],
+    "settings": {
+        "micropico.openOnStart": true,
+        // Replaces Python's standard library stubs with MicroPython's
+        "python.analysis.typeshedPaths": [
+            ".venv/Lib/site-packages"
+        ],
+        "python.analysis.extraPaths": [
+            ".venv/Lib/site-packages"
+        ],
+        "python.analysis.ignore": [
+            "src"
+        ]
+    }
+}

@@ -1,0 +1,14 @@
+{
+    // Laptop code: src/host, standard Python 3.14
+    "folders": [
+        {
+            "path": "."
+        }
+    ],
+    "settings": {
+        "python.analysis.ignore": [
+            "pico-scanner",
+            "pico-beacon"
+        ]
+    }
+}
