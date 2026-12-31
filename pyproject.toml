@@ -10,6 +10,8 @@ requires-python = ">=3.14"
 dependencies = [
     "bleak>=3.1.0",
     "blexplain>=0.1.1",
+    "flask>=3.1.3",
+    "pyserial>=3.5",
 ]
 
 [project.scripts]
@@ -25,4 +27,5 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "micropython-rp2-rpi-pico2-w-stubs>=1.29.0.post1",
+    "pytest>=9.2.0",
 ]
