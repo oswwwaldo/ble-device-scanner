@@ -1,48 +1,60 @@
 import asyncio
 
-import bluetooth
 import machine
-import network
 import scanner
 
+from shared import board
+from shared.blink import blink
+from shared.device import Device
 
-class Device:
-    pass
+print(board.__file__)
+
 
 class Scanner:
     def __init__(self) -> None:
-        # 1. Board / Flash Unique ID (matches USB Serial Number)
-        raw_id: bytes = machine.unique_id()
-        board_id: str = raw_id.hex().upper()
-
-        # 2. Initialize CYW43439 wireless chip to read MACs
-        wlan: network.WLAN = network.WLAN(network.STA_IF)
-        wlan.active(True)
-        wifi_mac_bytes: bytes = wlan.config("mac")
-        wifi_mac: str = wifi_mac_bytes.hex(":").upper()
-
-        # 3. Optional: BLE Public/Static MAC (typically Wi-Fi MAC + 1 on the last byte)
-        ble: bluetooth.BLE = bluetooth.BLE()
-        ble.active(True)
-        addr_type: int
-        ble_mac_bytes: bytes
-        addr_type, ble_mac_bytes = ble.config("mac")
-        ble_mac: str = ble_mac_bytes.hex(":").upper()
-
-        print(f"Board UID (USB): {board_id}")
-        print(f"Wi-Fi MAC:       {wifi_mac}")
-        print(f"BLE MAC:         {ble_mac}")
 
         self.scanner_id: str = machine.unique_id().hex().upper()
 
-        self.enrolled_address: str = "" # a hardcoded address for `Beacon`s
-        self.enrolled_hardware_id: str = "" # a hardcoded id for `Beacon`s
+        self._enrolled_address: str = "" # a hardcoded address for `Beacon`s
+        self._enrolled_hardware_id: str = "" # a hardcoded id for `Beacon`s
 
-        self.peer_addresses: list[str] = []
-        self.nearby: dict[ str, Device] = {}
+        self._peer_addresses: list[str] = []
+        self._nearby: dict[str, Device] = {}
+
+    @property
+    def enrolled_address(self) -> str:
+        return self._enrolled_address
+
+    @enrolled_address.setter
+    def enrolled_address(self, value: str) -> None:
+        self._enrolled_address = value
+
+    @property
+    def enrolled_hardware_id(self) -> str:
+        return self._enrolled_hardware_id
+
+    @enrolled_hardware_id.setter
+    def enrolled_hardware_id(self, value: str) -> None:
+        self._enrolled_address = value
+
+    @property
+    def peer_addresses(self) -> list[str]:
+        return self._peer_addresses
+
+    @peer_addresses.setter
+    def peer_addresses(self, value: list[str]) -> None:
+        self._peer_addresses = value
+
+    @property
+    def nearby(self) -> dict[str, Device]:
+        return self._nearby
+
+    @nearby.setter
+    def nearby(self, value: dict[str, Device]) -> None:
+        self._nearby = value
 
     def scan(self, ) -> None:
-        raise NotImplementedError
+        asyncio.run(scanner.scan_ble(duration_ms=120_000, use_active_mode=True))
 
     def is_enrolled(self, device: Device) -> bool:
         raise NotImplementedError
@@ -66,7 +78,14 @@ class Scanner:
         raise NotImplementedError
 
 
-if __name__ == "__main__":
+async def main() -> None:
     s: Scanner = Scanner()
-    print(f'The scanner ID is {s.scanner_id}')
-    asyncio.run(scanner.scan_ble(duration_ms=120_000, use_active_mode=True))
+    print(f"The scanner ID is {s.scanner_id}")
+    await asyncio.gather(  
+        scanner.scan_ble(duration_ms=120_000, use_active_mode=False),
+        blink(1.0),
+    )
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
