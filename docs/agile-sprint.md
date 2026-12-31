@@ -46,11 +46,16 @@ so that [why it matters].
 [ ] Beacon advertises VOL-A with a stable address across reboots
 [ ] Pure-Python presence state machine tested on laptop
 [ ] Scanner filters to enrolled address only
+[ ] Laptop turns USB lines into logs and skips bad ones
+[ ] Status changes save ENTERED, DEPARTED and RETURNED events
+[ ] Dashboard shows the beacon's status and history
 
 **Stretch (Do NOT pull until MVP works)**
 
 [ ] Swap USB serial for Wi-Fi HTTP
 [ ] Discarded-address counter / room device count
+[ ] Scanner list with online/offline status
+[ ] Second scanner, to show which room the beacon is in
 [ ] Medical device emulation
 
 **Sunday Retro (10 min)**

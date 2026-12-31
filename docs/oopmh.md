@@ -7,4 +7,5 @@ Frame the dashboard as a "Pattern of Life" log. Instead of just swapping a pictu
 Then connect it straight to your thesis point #1 (Linking): "Right now this is just an anonymous ID. The second this box sits near a coffee shop register or a building sign-in sheet, one link turns this raw log into a person's daily routine."
 Hide the scanner. Don't leave the Pico sitting heroically on the podium. Put it inside a paper coffee cup, a pencil pouch, or taped under the table. Pulling a tiny $6 board out of a cup at the end of the demo hits way harder than a complicated chart.
 The "Can't Turn It Off" framing. If you frame the beacon as simulating a continuous glucose monitor or hearing aid (your thesis point #3), the audience's instinctive reaction—"well I'd just turn Bluetooth off"—dies immediately.
+
 The "Shouting in This Room" counter (Stretch card—after MVP works). Showing one live number on the dashboard—"Nearby devices broadcasting right now: 23 (0 stored, all discarded)"—makes everyone in the room immediately conscious of the radio in their own pocket, while still respecting your ethical line because you never save or display their addresses.
