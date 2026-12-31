@@ -1,0 +1,39 @@
+{
+    // Run with Ctrl+Shift+B, then pick a board — disconnect MicroPico first.
+    // Boards are chosen by serial number. List them with: uvx mpremote connect list
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Run Scanner (shared + pico-scanner)",
+            "type": "process",
+            "command": "uvx",
+            "args": [
+                "mpremote",
+                "connect", "id:F4CAD4470114DD1C",
+                "mount", ".",
+                "exec", "import sys; sys.path.insert(0, '/remote/shared'); sys.path.insert(0, '/remote/pico-scanner')",
+                "run", "pico-scanner/main.py"
+            ],
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": "build",
+            "presentation": { "panel": "dedicated", "clear": true, "focus": true },
+            "problemMatcher": []
+        },
+        {
+            "label": "Run Beacon (shared + pico-beacon)",
+            "type": "process",
+            "command": "uvx",
+            "args": [
+                "mpremote",
+                "connect", "id:81580EB5D9B038DC",
+                "mount", ".",
+                "exec", "import sys; sys.path.insert(0, '/remote/shared'); sys.path.insert(0, '/remote/pico-beacon')",
+                "run", "pico-beacon/main.py"
+            ],
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": "build",
+            "presentation": { "panel": "dedicated", "clear": true, "focus": true },
+            "problemMatcher": []
+        }
+    ]
+}

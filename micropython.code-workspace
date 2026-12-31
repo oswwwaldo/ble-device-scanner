@@ -11,12 +11,19 @@
     ],
     "settings": {
         "micropico.openOnStart": true,
+        // Folders offered by MicroPico: Upload Project to Board
+        "micropico.additionalSyncFolders": [
+            "shared",
+            "pico-scanner",
+            "pico-beacon"
+        ],
         // Replaces Python's standard library stubs with MicroPython's
         "python.analysis.typeshedPaths": [
             ".venv/Lib/site-packages"
         ],
         "python.analysis.extraPaths": [
-            ".venv/Lib/site-packages"
+            ".venv/Lib/site-packages",
+            "shared"
         ],
         "python.analysis.ignore": [
             "src"
